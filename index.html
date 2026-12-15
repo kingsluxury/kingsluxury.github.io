@@ -10,17 +10,17 @@
     body { background: #fff; color: #000; padding-bottom: 20px; overflow-x: hidden;}
     a { text-decoration: none; color: inherit; }
 
-    /* --- WELCOME SPLASH SCREEN --- */
-    #welcomeScreen {
-        position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-        background: #000; color: #fff; z-index: 9999;
-        display: flex; flex-direction: column; justify-content: center; align-items: center;
-        text-align: center; transition: opacity 1s ease-out;
-    }
-    #welcomeScreen h1 { font-family: 'Times New Roman', Times, serif; font-size: 32px; letter-spacing: 3px; margin-bottom: 15px; font-weight: normal;}
-    #welcomeScreen p { font-size: 14px; letter-spacing: 2px; color: #fff; text-transform: uppercase; font-weight: 300;}
-    .loader { margin-top: 40px; width: 30px; height: 30px; border: 2px solid #333; border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    /* INTRO */
+#welcomeScreen{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;overflow:hidden;z-index:9999;background:#050a12;color:#fff;transition:opacity .45s,visibility .45s;text-align:center}
+#welcomeScreen.done{opacity:0;visibility:hidden;pointer-events:none}
+#introVideo{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#050a12}
+.intro-title{position:absolute;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));padding:0 16px}
+.intro-title h1{font:normal 30px 'Times New Roman',serif;letter-spacing:3px}
+.intro-title p{font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.intro-controls{position:absolute;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.intro-controls button,.intro-play{background:rgba(0,0,0,.58);color:#fff;border:1px solid rgba(255,255,255,.85);padding:12px 18px;cursor:pointer}
+.intro-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;letter-spacing:1px;display:none}
+#welcomeScreen.playback-error .intro-play{display:block}
 
     /* HEADER */
     .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid #eee; position: sticky; top: 0; background: #fff; z-index: 100; }
@@ -149,17 +149,107 @@
     .message.user { background: #000; color: white; margin-left: auto; border-bottom-right-radius: 0; }
     .quick-replies { display: flex; flex-direction: column; gap: 8px; margin-top: 15px; }
     .quick-replies button { padding: 12px; font-size: 12px; background: white; border: 1px solid #ccc; border-radius: 20px; cursor: pointer; text-align: left; transition: 0.2s; }
+    
+/* BACKGROUND THEME */
+body{background:#000;color:#fff}
+body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:url('assets/images/kings-luxury-background.webp') center top/cover no-repeat}
+.header{background:rgba(6,11,20,.93);border-color:#2a3445}
+.filter-bar{color:#d5dbe5;border-color:#2a3445}
+#sortMenu,.side-menu,.search-overlay,.cart-content,.chat-box{color:#000}
+.product-card{background:#fff;color:#000;border-radius:4px;overflow:hidden;padding-bottom:10px;min-width:0}
+.product-card img{mix-blend-mode:normal}
+.product-card h3{padding:0 6px}
+#signupView p,#dashboardView p{color:#d5dbe5!important}
+.form-input{background:#fff;color:#000;font-size:16px}
+.form-btn{background:#fff;color:#000}
+.logout-btn{color:#fff;border-color:#fff}
+.order-history-box{border-color:#3a465c;background:rgba(0,0,0,.45)}
+.order-history-box button{border:1px solid #fff!important}
+.gucci-footer{background:rgba(0,0,0,.75)}
+.modal-content{background:#000 url('assets/images/kings-luxury-background.webp') center top/cover no-repeat;color:#fff;height:95vh;height:95dvh}
+.modal-image-container img{mix-blend-mode:normal}
+#modalMainImg{display:block;background:#fff}
+.thumbnail-container{overflow-x:auto}
+.thumbnail-container img{flex:none;background:#fff}
+.modal-new-price{color:#fff}
+.modal-desc{color:#d5dbe5}
+.modal-old-price{color:#b8c0cc}
+.modal-actions{background:rgba(0,0,0,.6);border-color:#2a3445;padding-bottom:calc(15px + env(safe-area-inset-bottom))}
+.btn-add{background:transparent;color:#fff;border-color:#fff}
+.btn-wa{background:#fff;color:#000;border-color:#fff}
+.close-btn{color:#000}
+/* RESPONSIVE */
+.search-overlay{overflow-y:auto;height:100dvh}
+.cart-content{height:80dvh}
+.chat-box{width:min(320px,calc(100vw - 40px))}
+@media(min-width:700px){.product-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.product-grid{grid-template-columns:repeat(4,1fr);max-width:1280px;margin:0 auto}}
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-    <!-- WELCOME SPLASH SCREEN -->
+    <!-- WELCOME / INTRO VIDEO -->
     <div id="welcomeScreen">
-        <h1>KING'S LUXURY</h1>
-        <p>Where your dream watches live</p>
-        <div class="loader"></div>
+        <video id="introVideo" autoplay muted playsinline preload="auto"><source src="assets/videos/kings-luxury-intro-22.mp4" type="video/mp4"></video>
+        <div class="intro-title"><h1>KING'S LUXURY</h1><p>THE LIFESTYLE YOU DESERVE</p></div>
+        <button type="button" id="introPlay" class="intro-play">PLAY INTRO VIDEO</button>
+        <div class="intro-controls"><button type="button" id="introSound">Sound on</button><button type="button" id="introSkip">Skip</button></div>
     </div>
+    <script>
+    (function () {
+        var screen = document.getElementById('welcomeScreen');
+        var video = document.getElementById('introVideo');
+        var sound = document.getElementById('introSound');
+        var playButton = document.getElementById('introPlay');
+        var finished = false;
+
+        function finish() {
+            if (finished) return;
+            finished = true;
+            screen.classList.add('done');
+            video.pause();
+            setTimeout(function () { screen.remove(); }, 500);
+        }
+
+        try {
+            if (sessionStorage.getItem('kingsIntroSeen_v2') === '1') {
+                screen.remove();
+                return;
+            }
+        } catch (e) {}
+
+        video.muted = true;
+        video.playsInline = true;
+        video.addEventListener('playing', function () {
+            screen.classList.remove('playback-error');
+            try { sessionStorage.setItem('kingsIntroSeen_v2', '1'); } catch (e) {}
+        }, { once: true });
+        video.addEventListener('ended', finish);
+        video.addEventListener('error', function () {
+            screen.classList.add('playback-error');
+            playButton.textContent = 'VIDEO COULD NOT LOAD — TRY AGAIN';
+        });
+        document.getElementById('introSkip').addEventListener('click', finish);
+        sound.addEventListener('click', function () {
+            video.muted = !video.muted;
+            sound.textContent = video.muted ? 'Sound on' : 'Sound off';
+            if (video.paused) startPlayback();
+        });
+        function startPlayback() {
+            screen.classList.remove('playback-error');
+            var attempt = video.play();
+            if (attempt && typeof attempt.catch === 'function') {
+                attempt.catch(function () {
+                    screen.classList.add('playback-error');
+                    playButton.textContent = 'PLAY INTRO VIDEO';
+                });
+            }
+        }
+        playButton.addEventListener('click', startPlayback);
+        startPlayback();
+    })();
+    </script>
 
     <!-- Side Menu -->
     <div id="sideMenu" class="side-menu">
@@ -199,7 +289,7 @@
     </header>
 
     <!-- MAIN STORE VIEW -->
-    <div id="mainStoreView" style="display:none;">
+    <div id="mainStoreView">
         <section class="title-section">
             <h1>KING'S CORE</h1>
         </section>
@@ -293,7 +383,7 @@
     <!-- Chat Bot -->
     <div class="chat-widget">
         <button class="chat-btn" onclick="toggleChat()"><i class="fa-solid fa-comment-dots"></i></button>
-        <div class="chat-box" id="chatBox" style="display: none;">
+        <div class="chat-box" id="chatBox">
             <div class="chat-header">
                 <h3>Customer Service</h3>
                 <button onclick="toggleChat()"><i class="fa-solid fa-xmark"></i></button>
@@ -464,11 +554,6 @@
             id: 25, name: "TOMI Classic", price: 20000,
             desc: "A sleek and stylish watch. Clean dial, comfortable strap.",
             images: ["https://i.postimg.cc/cHkbKv8d/B350C237-E5CC-4583-BC1C-3BA35C01B270.jpg","https://i.postimg.cc/85X0F7rN/A86AF080-04EB-4A30-AA4F-6E9A0A2DDBDD.jpg","https://i.postimg.cc/4d2SKYhZ/2C6BC304-51EC-45F4-9225-A61B7B4EA5A3.jpg"]
-        },
-        {
-            id: 26, name: "G-Shock GA-110", price: 22000,
-            desc: "Rugged and reliable. Bold 3D dial and shock resistance.",
-            images: ["https://i.postimg.cc/WpB81dNr/3A59AA1A-E483-4F85-B41B-BF58AD3FAB9A.jpg","https://i.postimg.cc/85X0F7rN/A86AF080-04EB-4A30-AA4F-6E9A0A2DDBDD.jpg","https://i.postimg.cc/bY7gwZy2/524CB34F-AAA8-4D8D-ABC5-B4BA1E6898B8.jpg"]
         },
         {
             id: 27, name: "TOMI Sport", price: 20000,
@@ -844,18 +929,6 @@
     let currentProduct = null;
     let cart = [];
 
-    // WELCOME SCREEN LOGIC
-    window.addEventListener('load', () => {
-        setTimeout(() => {
-            const welcome = document.getElementById('welcomeScreen');
-            welcome.style.opacity = '0';
-            setTimeout(() => {
-                welcome.style.display = 'none';
-                document.getElementById('mainStoreView').style.display = 'block';
-            }, 1000);
-        }, 2500); 
-    });
-
     // RENDER PRODUCTS
     function renderProducts(productArray) {
         const grid = document.getElementById('productGrid');
@@ -868,13 +941,13 @@
                 priceHTML = `<span class="old-price">${formatPrice(product.originalPrice)}</span> ${priceHTML}`;
             }
 
-            grid.innerHTML += `
+            grid.insertAdjacentHTML('beforeend', `
                 <div class="product-card" onclick="openModal(${product.id})">
-                    <img src="${product.images[0]}" alt="${product.name}">
+                    <img loading="lazy" decoding="async" src="${product.images[0]}" alt="${product.name}">
                     <h3>${product.name}</h3>
                     <p>${priceHTML}</p>
                 </div>
-            `;
+            `);
         });
         document.getElementById('itemCount').innerText = `${productArray.length} Items sorted by Recommended`;
     }
@@ -1037,7 +1110,7 @@
         document.getElementById('dashboardView').style.display = 'none';
         document.getElementById('signupView').style.display = 'none';
         document.getElementById('mainStoreView').style.display = 'block';
-        toggleMenu();
+        document.getElementById('sideMenu').classList.remove('open');
         window.scrollTo(0,0);
     }
 
