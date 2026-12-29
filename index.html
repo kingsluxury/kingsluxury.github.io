@@ -179,6 +179,14 @@ body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100vh;heig
 .btn-wa{background:#fff;color:#000;border-color:#fff}
 .close-btn{color:#000}
 /* RESPONSIVE */
+        @media (max-width: 699px) {
+    body::before {
+        background-image: url('assets/images/kings-luxury-ice-background-mobile.png');
+        background-position: center top;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+}
 .search-overlay{overflow-y:auto;height:100dvh}
 .cart-content{height:80dvh}
 .chat-box{width:min(320px,calc(100vw - 40px))}
