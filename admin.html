@@ -71,13 +71,47 @@
     <div id="message"></div>
   </main>
 
-  <main class="login" id="dashboard">
+<main class="login" id="dashboard">
     <h1>WELCOME, OWNER</h1>
     <p>King's Luxury Administration</p>
     <p>Your private dashboard login is working.</p>
-    <button id="logoutButton">LOG OUT</button>
-  </main>
 
+    <hr style="margin:25px 0;">
+
+    <h2>REGISTERED CUSTOMERS</h2>
+
+    <p id="customerCount">Loading customers...</p>
+
+    <button id="refreshCustomers"
+        style="margin:15px 0;padding:12px 20px;cursor:pointer;">
+        REFRESH CUSTOMERS
+    </button>
+
+    <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;text-align:left;">
+            <thead>
+                <tr>
+                    <th style="padding:12px;border-bottom:1px solid #ccc;">Name</th>
+                    <th style="padding:12px;border-bottom:1px solid #ccc;">Email</th>
+                    <th style="padding:12px;border-bottom:1px solid #ccc;">WhatsApp</th>
+                    <th style="padding:12px;border-bottom:1px solid #ccc;">Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="customerTable">
+                <tr>
+                    <td colspan="4" style="padding:15px;">
+                        Customers will appear here.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p id="customerError" style="color:red;"></p>
+
+    <button id="logoutButton">LOG OUT</button>
+</main>
   <script type="module">
     import { initializeApp } from
       "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -88,6 +122,14 @@
       signOut
     } from
       "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    import {
+  getFirestore,
+  collection,
+  getDocs,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyC76-qCPt9lTKEDcBkWjUqtIaw0Iy6V1l0",
@@ -103,6 +145,74 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getFirestore(app);
+// ======================================
+// LOAD REGISTERED KING'S LUXURY CUSTOMERS
+// ======================================
+
+async function loadCustomers() {
+    const table = document.getElementById("customerTable");
+    const count = document.getElementById("customerCount");
+    const error = document.getElementById("customerError");
+
+    count.textContent = "Loading customers...";
+    error.textContent = "";
+
+    try {
+        const customersQuery = query(
+            collection(db, "customers"),
+            orderBy("createdAt", "desc")
+        );
+
+        const snapshot = await getDocs(customersQuery);
+
+        table.replaceChildren();
+
+        count.textContent = "Total registered customers: " + snapshot.size;
+
+        if (snapshot.empty) {
+            table.innerHTML =
+                '<tr><td colspan="4">No customers registered yet.</td></tr>';
+            return;
+        }
+
+        snapshot.forEach((customer) => {
+            const data = customer.data();
+            const row = document.createElement("tr");
+
+            const nameCell = document.createElement("td");
+            const emailCell = document.createElement("td");
+            const phoneCell = document.createElement("td");
+            const dateCell = document.createElement("td");
+
+            nameCell.textContent = data.name || "N/A";
+            emailCell.textContent = data.email || "N/A";
+            phoneCell.textContent = data.whatsapp || "N/A";
+
+            dateCell.textContent = data.createdAt
+                ? data.createdAt.toDate().toLocaleString()
+                : "Pending";
+
+            [nameCell, emailCell, phoneCell, dateCell].forEach((cell) => {
+                cell.style.padding = "12px";
+                cell.style.borderBottom = "1px solid #ddd";
+                row.appendChild(cell);
+            });
+
+            table.appendChild(row);
+        });
+
+    } catch (err) {
+        console.error("Customer loading error:", err);
+        count.textContent = "Could not load customers.";
+        error.textContent = err.message;
+    }
+}
+
+// Refresh button
+document.getElementById("refreshCustomers")
+    .addEventListener("click", loadCustomers);
+    
 
     const loginBox = document.getElementById("login");
     const dashboard = document.getElementById("dashboard");
@@ -127,6 +237,8 @@
 
           loginBox.style.display = "none";
           dashboard.style.display = "block";
+          
+          await loadCustomers();
 
         } catch (error) {
           message.textContent =
