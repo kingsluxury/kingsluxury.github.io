@@ -7,16 +7,14 @@
   <title>King's Luxury | Admin Dashboard</title>
 
   <style>
-    :root {
-      --bg: #080808;
-      --panel: #111111;
-      --panel-light: #171717;
-      --border: #292929;
-      --white: #f5f5f5;
-      --muted: #929292;
-      --gold: #c6a45b;
-      --gold-light: #dfc583;
-    }
+  :root {
+  --bg: #080808;
+  --panel: #111111;
+  --panel-light: #171717;
+  --border: #292929;
+  --white: #f5f5f5;
+  --muted: #929292;
+}
 
     * { box-sizing: border-box; }
 
@@ -44,7 +42,7 @@
       max-width: 420px;
       padding: 40px 30px;
       background: var(--panel);
-      border: 1px solid #393124;
+      border: 1px solid #292929;
       border-radius: 14px;
       text-align: center;
     }
@@ -56,8 +54,7 @@
       color: #fff;
     }
 
-    .brand span { color: var(--gold); }
-
+  .brand span { color: #ffffff; }
     .login-subtitle {
       color: var(--muted);
       font-size: 13px;
@@ -75,25 +72,28 @@
       outline: none;
     }
 
-    .login-card input:focus,
-    .search-input:focus {
-      border-color: var(--gold);
-    }
+   .login-card input:focus,
+.search-input:focus {
+  border-color: #ffffff;
+}
 
-    .gold-button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 12px;
-      border: none;
-      border-radius: 7px;
-      background: var(--gold);
-      color: #080808;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
+   .gold-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 1px solid #ffffff;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #080808;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: 0.2s;
+}
 
-    .gold-button:hover { background: var(--gold-light); }
-
+  .gold-button:hover {
+  background: #dddddd;
+  border-color: #dddddd;
+}
     #message {
       margin-top: 15px;
       color: #e9a3a3;
@@ -155,17 +155,17 @@
       color: white;
     }
 
-    .nav-button.active {
-      color: var(--gold-light);
-      background: #211c12;
-      border-color: #40331d;
-    }
+   .nav-button.active {
+  color: #ffffff;
+  background: #202020;
+  border-color: #444444;
+}
 
-    .nav-icon {
-      width: 20px;
-      text-align: center;
-      color: var(--gold);
-    }
+   .nav-icon {
+  width: 20px;
+  text-align: center;
+  color: #ffffff;
+}
 
     .sidebar-bottom {
       margin-top: auto;
@@ -220,12 +220,13 @@
       font-size: 12px;
     }
 
-    .owner-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold);
-    }
+  .owner-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+}
 
     .section { display: none; }
     .section.active { display: block; }
@@ -284,11 +285,15 @@
     }
 
     .stat-card.primary {
-      border-color: #493a20;
-      background: linear-gradient(135deg, #17140e, #111);
-    }
+  border-color: #444444;
+  background: linear-gradient(135deg, #1b1b1b, #111111);
+}
 
-    .stat-card.primary .stat-value { color: var(--gold-light); }
+    .stat-card.primary .stat-value { color: #ffffff; }
+
+    .market-panel {
+      margin-top: 4px;
+    }
 
     .panel {
       padding: 24px;
@@ -332,9 +337,9 @@
     }
 
     .refresh-button:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-    }
+  border-color: #ffffff;
+  color: #ffffff;
+}
 
     .table-wrap { overflow-x: auto; }
 
@@ -384,7 +389,7 @@
     }
 
     .coming-soon h2 {
-      color: var(--gold-light);
+      color: #ffffff;
       font-size: 19px;
       margin: 0 0 12px;
     }
@@ -558,6 +563,57 @@
               <div class="stat-note">Visitor and engagement tracking</div>
             </div>
           </div>
+
+         
+<div class="panel market-panel">
+  <div class="panel-header">
+    <div>
+      <h3>Website Activity</h3>
+      <p style="color:#888;font-size:12px;">
+        Market-style analytics visualization
+      </p>
+    </div>
+    <span style="color:#ef4444;font-size:12px;">
+      ● ANALYTICS PREVIEW
+    </span>
+  </div>
+
+  <div style="width:100%;overflow:hidden;">
+    <svg viewBox="0 0 900 260" width="100%"
+         role="img" aria-label="Illustrative candlestick chart">
+      <g stroke="#292929" stroke-width="1">
+        <path d="M0 40 H900 M0 90 H900 M0 140 H900 M0 190 H900 M0 240 H900"/>
+        <path d="M100 0 V260 M250 0 V260 M400 0 V260 M550 0 V260 M700 0 V260 M850 0 V260"/>
+      </g>
+      <g stroke-width="2">
+        <g stroke="#ef4444" fill="#ef4444">
+          <path d="M65 90 V165 M65 110 H85 V145 H65 Z"/>
+          <path d="M175 75 V155 M175 95 H195 V130 H175 Z"/>
+          <path d="M285 110 V205 M285 130 H305 V180 H285 Z"/>
+          <path d="M505 60 V145 M505 85 H525 V125 H505 Z"/>
+          <path d="M725 75 V170 M725 100 H745 V150 H725 Z"/>
+        </g>
+        <g stroke="#22c55e" fill="#22c55e">
+          <path d="M120 105 V190 M120 125 H140 V160 H120 Z"/>
+          <path d="M230 85 V160 M230 105 H250 V135 H230 Z"/>
+          <path d="M340 125 V215 M340 150 H360 V175 H340 Z"/>
+          <path d="M395 70 V155 M395 90 H415 V125 H395 Z"/>
+          <path d="M450 45 V120 M450 65 H470 V100 H450 Z"/>
+          <path d="M560 90 V180 M560 110 H580 V145 H560 Z"/>
+          <path d="M615 55 V130 M615 75 H635 V105 H615 Z"/>
+          <path d="M670 65 V145 M670 85 H690 V115 H670 Z"/>
+          <path d="M780 100 V190 M780 120 H800 V160 H780 Z"/>
+          <path d="M835 50 V130 M835 70 H855 V105 H835 Z"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <p style="color:#888;font-size:11px;margin:8px 0 0;">
+    Sample visualization only. Live website analytics will be
+    connected separately.
+  </p>
+</div>
 
           <div class="panel">
             <div class="panel-header">
