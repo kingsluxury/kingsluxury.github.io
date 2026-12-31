@@ -4,114 +4,720 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>King's Luxury | Admin</title>
+  <title>King's Luxury | Admin Dashboard</title>
+
   <style>
+  :root {
+  --bg: #080808;
+  --panel: #111111;
+  --panel-light: #171717;
+  --border: #292929;
+  --white: #f5f5f5;
+  --muted: #929292;
+}
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    button, input { font: inherit; }
+
+    button { cursor: pointer; }
+
+    #login {
+      min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 20px;
-      background: #080808;
-      color: #fff;
-      font-family: Arial, sans-serif;
+      padding: 24px;
     }
-    .login {
+
+    .login-card {
       width: 100%;
-      max-width: 410px;
-      padding: 35px 25px;
-      border: 1px solid #80652d;
-      border-radius: 12px;
-      background: #141414;
+      max-width: 420px;
+      padding: 40px 30px;
+      background: var(--panel);
+      border: 1px solid #292929;
+      border-radius: 14px;
       text-align: center;
     }
-    h1 { color: #d5b46a; letter-spacing: 2px; }
-    p { color: #aaa; }
-    input {
+
+    .brand {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #fff;
+    }
+
+  .brand span { color: #ffffff; }
+    .login-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 12px 0 28px;
+    }
+
+    .login-card input {
       width: 100%;
       padding: 14px;
-      margin: 9px 0;
-      border: 1px solid #444;
-      border-radius: 6px;
+      margin: 8px 0;
       background: #080808;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: #fff;
+      outline: none;
+    }
+
+   .login-card input:focus,
+.search-input:focus {
+  border-color: #ffffff;
+}
+
+   .gold-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 1px solid #ffffff;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #080808;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: 0.2s;
+}
+
+  .gold-button:hover {
+  background: #dddddd;
+  border-color: #dddddd;
+}
+    #message {
+      margin-top: 15px;
+      color: #e9a3a3;
+      font-size: 13px;
+    }
+
+    #dashboard { display: none; }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 245px;
+      flex-shrink: 0;
+      padding: 28px 18px;
+      background: #0d0d0d;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-brand {
+      padding: 8px 12px 30px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-brand .brand {
+      font-size: 17px;
+      letter-spacing: 2px;
+    }
+
+    .sidebar-label {
+      color: #666;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin: 28px 12px 12px;
+    }
+
+    .nav-button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      margin: 4px 0;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: #aaa;
+      text-align: left;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav-button:hover {
+      background: #181818;
       color: white;
+    }
+
+   .nav-button.active {
+  color: #ffffff;
+  background: #202020;
+  border-color: #444444;
+}
+
+   .nav-icon {
+  width: 20px;
+  text-align: center;
+  color: #ffffff;
+}
+
+    .sidebar-bottom {
+      margin-top: auto;
+      padding: 18px 12px 0;
+      border-top: 1px solid var(--border);
+      color: #777;
+      font-size: 12px;
+    }
+
+    .sidebar-bottom strong {
+      display: block;
+      color: #ddd;
+      margin-bottom: 6px;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 32px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 35px;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .topbar p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .owner-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #ddd;
+      font-size: 12px;
+    }
+
+  .owner-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+}
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 7px 0 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 30px;
+      font-weight: 700;
+      margin: 18px 0 8px;
+    }
+
+    .stat-note {
+      color: #777;
+      font-size: 12px;
+    }
+
+    .stat-card.primary {
+  border-color: #444444;
+  background: linear-gradient(135deg, #1b1b1b, #111111);
+}
+
+    .stat-card.primary .stat-value { color: #ffffff; }
+
+    .market-panel {
+      margin-top: 4px;
+    }
+
+    .panel {
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 24px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .panel-header h3 {
+      margin: 0;
       font-size: 15px;
     }
-    button {
+
+    .search-input {
       width: 100%;
-      padding: 14px;
-      margin-top: 12px;
-      border: 0;
-      border-radius: 6px;
-      background: #c6a45b;
-      color: #080808;
-      font-weight: bold;
-      cursor: pointer;
+      max-width: 330px;
+      padding: 12px 14px;
+      background: #080808;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: white;
+      outline: none;
     }
-    #message { font-size: 13px; margin-top: 15px; }
-    #dashboard { display: none; }
+
+    .refresh-button {
+      padding: 11px 15px;
+      background: #191919;
+      border: 1px solid #383838;
+      border-radius: 7px;
+      color: #ddd;
+      font-size: 12px;
+    }
+
+    .refresh-button:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 650px;
+    }
+
+    th {
+      padding: 14px;
+      color: #888;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    td {
+      padding: 15px 14px;
+      color: #ddd;
+      font-size: 13px;
+      border-bottom: 1px solid #222;
+    }
+
+    tbody tr:hover { background: #171717; }
+
+    .customer-name {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .empty-message {
+      color: var(--muted);
+      text-align: center;
+      padding: 25px;
+    }
+
+    .coming-soon {
+      padding: 40px 25px;
+      text-align: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .coming-soon h2 {
+      color: #ffffff;
+      font-size: 19px;
+      margin: 0 0 12px;
+    }
+
+    .coming-soon p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    #customerError {
+      color: #e9a3a3;
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 850px) {
+      .sidebar { width: 205px; }
+      .main { padding: 24px; }
+    }
+
+    @media (max-width: 650px) {
+      .layout { flex-direction: column; }
+
+      .sidebar {
+        width: 100%;
+        padding: 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .sidebar-brand { padding-bottom: 15px; }
+
+      .sidebar-label { margin-top: 16px; }
+
+      .nav-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .sidebar-bottom { display: none; }
+
+      .main { padding: 20px 15px; }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 25px;
+      }
+
+      .topbar h1 { font-size: 22px; }
+
+      .panel { padding: 16px; }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
   </style>
 </head>
+
 <body>
 
-  <main class="login" id="login">
-    <h1>KING'S LUXURY</h1>
-    <p>Private Administrator Access</p>
+  <!-- OWNER LOGIN -->
+  <main id="login">
+    <div class="login-card">
+      <div class="brand">KING'S <span>LUXURY</span></div>
+      <p class="login-subtitle">PRIVATE ADMINISTRATOR ACCESS</p>
 
-    <form id="loginForm">
-      <input id="email" type="email"
-        placeholder="Administrator email" required>
-      <input id="password" type="password"
-        placeholder="Password" required>
-      <button type="submit" id="loginButton">
-        SECURE LOGIN
-      </button>
-    </form>
-    <div id="message"></div>
+      <form id="loginForm">
+        <input id="email" type="email"
+          placeholder="Administrator email" required>
+
+        <input id="password" type="password"
+          placeholder="Password" required>
+
+        <button class="gold-button" type="submit" id="loginButton">
+          SECURE LOGIN
+        </button>
+      </form>
+
+      <div id="message"></div>
+    </div>
   </main>
 
-<main class="login" id="dashboard">
-    <h1>WELCOME, OWNER</h1>
-    <p>King's Luxury Administration</p>
-    <p>Your private dashboard login is working.</p>
+  <!-- ADMIN DASHBOARD -->
+  <main id="dashboard">
+    <div class="layout">
 
-    <hr style="margin:25px 0;">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand">KING'S <span>LUXURY</span></div>
+        </div>
 
-    <h2>REGISTERED CUSTOMERS</h2>
+        <div class="sidebar-label">MAIN MENU</div>
 
-    <p id="customerCount">Loading customers...</p>
+        <nav class="nav-list">
+          <button class="nav-button active" data-section="overview">
+            <span class="nav-icon">◈</span> Dashboard
+          </button>
 
-    <button id="refreshCustomers"
-        style="margin:15px 0;padding:12px 20px;cursor:pointer;">
-        REFRESH CUSTOMERS
-    </button>
+          <button class="nav-button" data-section="customers">
+            <span class="nav-icon">♙</span> Customers
+          </button>
 
-    <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;text-align:left;">
-            <thead>
-                <tr>
-                    <th style="padding:12px;border-bottom:1px solid #ccc;">Name</th>
-                    <th style="padding:12px;border-bottom:1px solid #ccc;">Email</th>
-                    <th style="padding:12px;border-bottom:1px solid #ccc;">WhatsApp</th>
-                    <th style="padding:12px;border-bottom:1px solid #ccc;">Date</th>
-                </tr>
-            </thead>
+          <button class="nav-button" data-section="analytics">
+            <span class="nav-icon">▥</span> Analytics
+          </button>
 
-            <tbody id="customerTable">
-                <tr>
-                    <td colspan="4" style="padding:15px;">
-                        Customers will appear here.
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+          <button class="nav-button" data-section="settings">
+            <span class="nav-icon">⚙</span> Settings
+          </button>
+
+          <button class="nav-button" id="logoutButton">
+            <span class="nav-icon">↪</span> Logout
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <strong>Administrator</strong>
+          King's Luxury Private Dashboard
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div>
+            <h1 id="pageTitle">Dashboard Overview</h1>
+            <p>Manage your King's Luxury customer experience.</p>
+          </div>
+
+          <div class="owner-badge">
+            <span class="owner-dot"></span>
+            OWNER ACCESS
+          </div>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section class="section active" id="overview">
+          <div class="section-heading">
+            <div>
+              <h2>Overview</h2>
+              <p>Your customer management at a glance.</p>
+            </div>
+
+            <button class="refresh-button" id="refreshOverview">
+              ↻ Refresh Data
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card primary">
+              <div class="stat-label">Registered Customers</div>
+              <div class="stat-value" id="overviewCustomerCount">—</div>
+              <div class="stat-note">Total accounts in your database</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-label">Customer Management</div>
+              <div class="stat-value">Active</div>
+              <div class="stat-note">View and search registered customers</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-label">Website Analytics</div>
+              <div class="stat-value">Coming Soon</div>
+              <div class="stat-note">Visitor and engagement tracking</div>
+            </div>
+          </div>
+
+         
+<div class="panel market-panel">
+  <div class="panel-header">
+    <div>
+      <h3>Website Activity</h3>
+      <p style="color:#888;font-size:12px;">
+        Market-style analytics visualization
+      </p>
     </div>
+    <span style="color:#ef4444;font-size:12px;">
+      ● ANALYTICS PREVIEW
+    </span>
+  </div>
 
-    <p id="customerError" style="color:red;"></p>
+  <div style="width:100%;overflow:hidden;">
+    <svg viewBox="0 0 900 260" width="100%"
+         role="img" aria-label="Illustrative candlestick chart">
+      <g stroke="#292929" stroke-width="1">
+        <path d="M0 40 H900 M0 90 H900 M0 140 H900 M0 190 H900 M0 240 H900"/>
+        <path d="M100 0 V260 M250 0 V260 M400 0 V260 M550 0 V260 M700 0 V260 M850 0 V260"/>
+      </g>
+      <g stroke-width="2">
+        <g stroke="#ef4444" fill="#ef4444">
+          <path d="M65 90 V165 M65 110 H85 V145 H65 Z"/>
+          <path d="M175 75 V155 M175 95 H195 V130 H175 Z"/>
+          <path d="M285 110 V205 M285 130 H305 V180 H285 Z"/>
+          <path d="M505 60 V145 M505 85 H525 V125 H505 Z"/>
+          <path d="M725 75 V170 M725 100 H745 V150 H725 Z"/>
+        </g>
+        <g stroke="#22c55e" fill="#22c55e">
+          <path d="M120 105 V190 M120 125 H140 V160 H120 Z"/>
+          <path d="M230 85 V160 M230 105 H250 V135 H230 Z"/>
+          <path d="M340 125 V215 M340 150 H360 V175 H340 Z"/>
+          <path d="M395 70 V155 M395 90 H415 V125 H395 Z"/>
+          <path d="M450 45 V120 M450 65 H470 V100 H450 Z"/>
+          <path d="M560 90 V180 M560 110 H580 V145 H560 Z"/>
+          <path d="M615 55 V130 M615 75 H635 V105 H615 Z"/>
+          <path d="M670 65 V145 M670 85 H690 V115 H670 Z"/>
+          <path d="M780 100 V190 M780 120 H800 V160 H780 Z"/>
+          <path d="M835 50 V130 M835 70 H855 V105 H835 Z"/>
+        </g>
+      </g>
+    </svg>
+  </div>
 
-    <button id="logoutButton">LOG OUT</button>
-</main>
+  <p style="color:#888;font-size:11px;margin:8px 0 0;">
+    Sample visualization only. Live website analytics will be
+    connected separately.
+  </p>
+</div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Recent Registrations</h3>
+              <button class="refresh-button" id="viewAllCustomers">
+                View All Customers →
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>WhatsApp</th>
+                    <th>Registration Date</th>
+                  </tr>
+                </thead>
+                <tbody id="recentCustomerTable">
+                  <tr>
+                    <td colspan="4" class="empty-message">
+                      Customer records will appear here.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section class="section" id="customers">
+          <div class="section-heading">
+            <div>
+              <h2>Registered Customers</h2>
+              <p id="customerCount">Loading customers...</p>
+            </div>
+
+            <button class="refresh-button" id="refreshCustomers">
+              ↻ Refresh Customers
+            </button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Customer Directory</h3>
+              <input class="search-input" id="customerSearch"
+                type="search" placeholder="Search name, email or WhatsApp...">
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>WhatsApp</th>
+                    <th>Registration Date</th>
+                  </tr>
+                </thead>
+
+                <tbody id="customerTable">
+                  <tr>
+                    <td colspan="4" class="empty-message">
+                      Customers will appear here.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p id="customerError"></p>
+          </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="section" id="analytics">
+          <div class="coming-soon">
+            <h2>Website Analytics</h2>
+            <p>
+              Visitor counts, page views, WhatsApp clicks, referral visits,
+              registrations, and engagement charts will be connected here.
+              This section is not tracking data yet.
+            </p>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="section" id="settings">
+          <div class="coming-soon">
+            <h2>Dashboard Settings</h2>
+            <p>
+              Admin preferences, customer rewards, favorites, and referral
+              settings will be added here in a future update.
+              Your existing Firebase login settings remain unchanged.
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
   <script type="module">
     import { initializeApp } from
       "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -124,12 +730,13 @@
       "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
     import {
-  getFirestore,
-  collection,
-  getDocs,
-  query,
-  orderBy
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+      getFirestore,
+      collection,
+      getDocs,
+      query,
+      orderBy
+    } from
+      "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyC76-qCPt9lTKEDcBkWjUqtIaw0Iy6V1l0",
@@ -146,82 +753,196 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-// ======================================
-// LOAD REGISTERED KING'S LUXURY CUSTOMERS
-// ======================================
-
-async function loadCustomers() {
-    const table = document.getElementById("customerTable");
-    const count = document.getElementById("customerCount");
-    const error = document.getElementById("customerError");
-
-    count.textContent = "Loading customers...";
-    error.textContent = "";
-
-    try {
-        const customersQuery = query(
-            collection(db, "customers"),
-            orderBy("createdAt", "desc")
-        );
-
-        const snapshot = await getDocs(customersQuery);
-
-        table.replaceChildren();
-
-        count.textContent = "Total registered customers: " + snapshot.size;
-
-        if (snapshot.empty) {
-            table.innerHTML =
-                '<tr><td colspan="4">No customers registered yet.</td></tr>';
-            return;
-        }
-
-        snapshot.forEach((customer) => {
-            const data = customer.data();
-            const row = document.createElement("tr");
-
-            const nameCell = document.createElement("td");
-            const emailCell = document.createElement("td");
-            const phoneCell = document.createElement("td");
-            const dateCell = document.createElement("td");
-
-            nameCell.textContent = data.name || "N/A";
-            emailCell.textContent = data.email || "N/A";
-            phoneCell.textContent = data.whatsapp || "N/A";
-
-            dateCell.textContent = data.createdAt
-                ? data.createdAt.toDate().toLocaleString()
-                : "Pending";
-
-            [nameCell, emailCell, phoneCell, dateCell].forEach((cell) => {
-                cell.style.padding = "12px";
-                cell.style.borderBottom = "1px solid #ddd";
-                row.appendChild(cell);
-            });
-
-            table.appendChild(row);
-        });
-
-    } catch (err) {
-        console.error("Customer loading error:", err);
-        count.textContent = "Could not load customers.";
-        error.textContent = err.message;
-    }
-}
-
-// Refresh button
-document.getElementById("refreshCustomers")
-    .addEventListener("click", loadCustomers);
-    
 
     const loginBox = document.getElementById("login");
     const dashboard = document.getElementById("dashboard");
     const message = document.getElementById("message");
 
+    let allCustomers = [];
+
+    // FORMAT CUSTOMER REGISTRATION DATE
+    function formatDate(timestamp) {
+      if (!timestamp) return "Pending";
+
+      try {
+        const date = typeof timestamp.toDate === "function"
+          ? timestamp.toDate()
+          : new Date(timestamp);
+
+        if (isNaN(date.getTime())) return "Pending";
+
+        return date.toLocaleString();
+      } catch {
+        return "Pending";
+      }
+    }
+
+    // CREATE A SAFE TABLE CELL
+    function createCell(value, className = "") {
+      const cell = document.createElement("td");
+      cell.textContent = value || "N/A";
+
+      if (className) cell.className = className;
+
+      return cell;
+    }
+
+    // RENDER CUSTOMER TABLE
+    function renderCustomerTable(customers, tableId) {
+      const table = document.getElementById(tableId);
+      table.replaceChildren();
+
+      if (customers.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 4;
+        cell.className = "empty-message";
+        cell.textContent = "No customers found.";
+
+        row.appendChild(cell);
+        table.appendChild(row);
+        return;
+      }
+
+      customers.forEach((customer) => {
+        const row = document.createElement("tr");
+        const data = customer.data;
+
+        row.appendChild(createCell(data.name || "N/A", "customer-name"));
+        row.appendChild(createCell(data.email || "N/A"));
+        row.appendChild(createCell(data.whatsapp || "N/A"));
+        row.appendChild(createCell(formatDate(data.createdAt)));
+
+        table.appendChild(row);
+      });
+    }
+
+    // LOAD REGISTERED CUSTOMERS FROM FIRESTORE
+    async function loadCustomers() {
+      const count = document.getElementById("customerCount");
+      const error = document.getElementById("customerError");
+
+      count.textContent = "Loading customers...";
+      error.textContent = "";
+
+      try {
+        const customersQuery = query(
+          collection(db, "customers"),
+          orderBy("createdAt", "desc")
+        );
+
+        const snapshot = await getDocs(customersQuery);
+
+        allCustomers = snapshot.docs.map((doc) => ({
+          id: doc.id,
+          data: doc.data()
+        }));
+
+        count.textContent =
+          "Total registered customers: " + allCustomers.length;
+
+        document.getElementById("overviewCustomerCount").textContent =
+          allCustomers.length;
+
+        renderCustomerTable(allCustomers, "customerTable");
+
+        renderCustomerTable(
+          allCustomers.slice(0, 5),
+          "recentCustomerTable"
+        );
+
+        applyCustomerSearch();
+
+      } catch (err) {
+        console.error("Customer loading error:", err);
+
+        count.textContent = "Could not load customers.";
+        error.textContent = err.message;
+
+        document.getElementById("overviewCustomerCount").textContent = "—";
+      }
+    }
+
+    // CUSTOMER SEARCH
+    function applyCustomerSearch() {
+      const search = document.getElementById("customerSearch")
+        .value.trim().toLowerCase();
+
+      const filtered = allCustomers.filter((customer) => {
+        const data = customer.data;
+
+        return (
+          (data.name || "").toLowerCase().includes(search) ||
+          (data.email || "").toLowerCase().includes(search) ||
+          (data.whatsapp || "").toLowerCase().includes(search)
+        );
+      });
+
+      renderCustomerTable(filtered, "customerTable");
+
+      document.getElementById("customerCount").textContent =
+        search
+          ? "Showing " + filtered.length + " of " + allCustomers.length + " customers"
+          : "Total registered customers: " + allCustomers.length;
+    }
+
+    document.getElementById("customerSearch")
+      .addEventListener("input", applyCustomerSearch);
+
+    document.getElementById("refreshCustomers")
+      .addEventListener("click", loadCustomers);
+
+    document.getElementById("refreshOverview")
+      .addEventListener("click", loadCustomers);
+
+    document.getElementById("viewAllCustomers")
+      .addEventListener("click", () => showSection("customers"));
+
+    // DASHBOARD NAVIGATION
+    function showSection(sectionId) {
+      document.querySelectorAll(".section").forEach((section) => {
+        section.classList.remove("active");
+      });
+
+      document.getElementById(sectionId).classList.add("active");
+
+      document.querySelectorAll(".nav-button[data-section]")
+        .forEach((button) => {
+          button.classList.toggle(
+            "active",
+            button.dataset.section === sectionId
+          );
+        });
+
+      const titles = {
+        overview: "Dashboard Overview",
+        customers: "Customer Management",
+        analytics: "Website Analytics",
+        settings: "Dashboard Settings"
+      };
+
+      document.getElementById("pageTitle").textContent =
+        titles[sectionId] || "Dashboard";
+    }
+
+    document.querySelectorAll(".nav-button[data-section]")
+      .forEach((button) => {
+        button.addEventListener("click", () => {
+          showSection(button.dataset.section);
+        });
+      });
+
+    // OWNER LOGIN
     document.getElementById("loginForm")
       .addEventListener("submit", async (event) => {
         event.preventDefault();
+
+        const loginButton = document.getElementById("loginButton");
+
         message.textContent = "Checking your account...";
+        loginButton.disabled = true;
+        loginButton.textContent = "PLEASE WAIT...";
 
         try {
           const credential = await signInWithEmailAndPassword(
@@ -237,7 +958,8 @@ document.getElementById("refreshCustomers")
 
           loginBox.style.display = "none";
           dashboard.style.display = "block";
-          
+
+          showSection("overview");
           await loadCustomers();
 
         } catch (error) {
@@ -245,16 +967,26 @@ document.getElementById("refreshCustomers")
             error.code === "auth/invalid-credential"
               ? "Incorrect email or password."
               : error.message;
+        } finally {
+          loginButton.disabled = false;
+          loginButton.textContent = "SECURE LOGIN";
         }
       });
 
+    // OWNER LOGOUT
     document.getElementById("logoutButton")
       .addEventListener("click", async () => {
-        await signOut(auth);
-        dashboard.style.display = "none";
-        loginBox.style.display = "block";
-        message.textContent = "";
-        document.getElementById("password").value = "";
+        try {
+          await signOut(auth);
+
+          dashboard.style.display = "none";
+          loginBox.style.display = "grid";
+
+          message.textContent = "";
+          document.getElementById("password").value = "";
+        } catch (error) {
+          alert("Logout failed: " + error.message);
+        }
       });
   </script>
 
